@@ -1,0 +1,11 @@
+# 로컬 작업 산출물 (리포지토리에는 올리지 않음)
+caption.txt
+container_create.json
+children_create.json
+parent_create.json
+parent_status.json
+image_url.txt
+image_url_backup.txt
+media_verify.json
+publish_response.json
+result.md
