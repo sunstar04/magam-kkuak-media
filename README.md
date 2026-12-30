@@ -8,3 +8,4 @@ Public image host & link page for Instagram account [@magam.kkuak](https://www.i
 - `posts/` — 인스타그램 게시물 이미지
   - `2026-12-30-google-ai-student.jpg` — 2026-12-30 Google AI 학생 혜택 (단일 이미지, 1024×1024)
   - `2026-12-30-google-ai-student-carousel-1.jpg` ~ `-4.jpg` — 2026-12-30 Google AI 학생 혜택 4장 캐러셀 (1080×1080)
+  - `2026-12-31-google-ai-45-carousel-1.jpg` ~ `-5.jpg` — 2026-12-31 Google AI 학생 혜택 5장 캐러셀 (1080×1350, 4:5)
