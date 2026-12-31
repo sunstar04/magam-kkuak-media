@@ -129,6 +129,31 @@
     .link--primary { border-color: var(--ink); box-shadow: 3px 3px 0 var(--duck); }
     .link--primary:hover { border-color: var(--ink); box-shadow: 3px 5px 0 var(--duck); }
 
+    /* 마감된 혜택 — 반투명 흐림 처리 */
+    .link--expired {
+      opacity: 0.45;
+      filter: grayscale(0.8);
+      background: #F2EFE9;
+      border-color: var(--line);
+      box-shadow: none;
+    }
+    .link--expired:hover {
+      opacity: 0.65;
+      transform: none;
+      box-shadow: none;
+      border-color: var(--line);
+    }
+    .link--expired .link-badge {
+      background: #DDD8CE;
+      color: #6B665B;
+    }
+    .link--expired .link-title {
+      color: #5E594E;
+    }
+    .link--expired .link-arrow {
+      color: #B8B2A6;
+    }
+
     /* 인스타그램으로 가는 보조 링크 */
     .link--ghost {
       grid-template-columns: auto 1fr auto;
@@ -181,14 +206,14 @@
         <span class="link-sub">구직촉진수당 월 65만원 × 6개월 (최대 390만원)</span>
         <span class="link-arrow" aria-hidden="true">→</span>
       </a>
-      <a class="link" href="https://www.kosaf.go.kr" target="_blank" rel="noopener noreferrer">
+      <a class="link" data-deadline="2027-01-07T18:00:00+09:00" href="https://www.kosaf.go.kr" target="_blank" rel="noopener noreferrer">
         <span class="link-badge">[D-6 · 1/7 마감]</span>
         <span class="link-title">2027-1 국가장학금 1차 신청</span>
         <span class="link-sub">한국장학재단 · 마감일 18:00 종료</span>
         <span class="link-arrow" aria-hidden="true">→</span>
       </a>
-      <a class="link" href="https://one.google.com/ai-student" target="_blank" rel="noopener noreferrer">
-        <span class="link-badge">[오늘 마감 · 12/31]</span>
+      <a class="link link--expired" data-deadline="2026-12-31T23:59:59+09:00" href="https://one.google.com/ai-student" target="_blank" rel="noopener noreferrer">
+        <span class="link-badge">[마감 · 12/31]</span>
         <span class="link-title">Google AI 학생 혜택</span>
         <span class="link-sub">(AI Plus 12개월 무료 / Pro 월 7,300원)</span>
         <span class="link-arrow" aria-hidden="true">→</span>
@@ -212,5 +237,33 @@
       <p class="foot-mark">마감오리 · 오늘 마감 꿀팁 🦆</p>
     </footer>
   </main>
+  <script>
+    (function () {
+      var now = Date.now();
+      var nav = document.querySelector('nav.links');
+      var ghost = nav && nav.querySelector('.link--ghost');
+      var items = Array.prototype.slice.call(document.querySelectorAll('a.link[data-deadline]'));
+      var expired = [];
+      items.forEach(function (el) {
+        var raw = el.getAttribute('data-deadline');
+        var t = Date.parse(raw.length === 10 ? raw + 'T23:59:59+09:00' : raw);
+        if (!isNaN(t) && now > t) {
+          el.classList.remove('link--primary');
+          el.classList.add('link--expired');
+          var badge = el.querySelector('.link-badge');
+          if (badge && badge.textContent.indexOf('마감') !== 0 && badge.textContent.indexOf('[마감') !== 0) {
+            var m = badge.textContent.match(/(\d{1,2}\/\d{1,2})/);
+            badge.textContent = m ? '[마감 · ' + m[1] + ']' : '[마감]';
+          }
+          expired.push(el);
+        }
+      });
+      if (nav && expired.length) {
+        expired.forEach(function (el) {
+          nav.insertBefore(el, ghost || null);
+        });
+      }
+    })();
+  </script>
 </body>
 </html>
